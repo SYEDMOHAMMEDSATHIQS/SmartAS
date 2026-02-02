@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h1>SmartAS</h1>
+                    </div>
+                    <p>Real-Time Attendance Management System Using Multi-Face Recognition</p>
+                </div>
+                
+                <div class="login-tabs">
+                    <button class="login-tab active" onclick="switchLoginTab('student')">
+                        <i class="fas fa-user-graduate"></i> Student Login
+                    </button>
+                    <button class="login-tab" onclick="switchLoginTab('staff')">
+                        <i class="fas fa-chalkboard-teacher"></i> Staff Login
+                    </button>
+                </div>
+                
+                <form id="studentLoginForm" class="login-form active">
+                    <div class="form-group">
+                        <label for="studentEmail">
+                            <i class="fas fa-envelope"></i> Student Email ID
+                        </label>
+                        <input type="email" id="studentEmail" placeholder="username.22xxx@kongu.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPassword">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <div class="password-input-group">
+                            <input type="password" id="studentPassword" placeholder="Enter password" required>
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('studentPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Student Login
+                    </button>
+                  <!--  <div class="login-note">
+                        <p><i class="fas fa-info-circle"></i> Password is your roll number (e.g., 22EER102)</p>
+                    </div> -->
+                </form>
+                
+                <form id="staffLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="staffEmail">
+                            <i class="fas fa-envelope"></i> Staff Email ID
+                        </label>
+                        <input type="email" id="staffEmail" placeholder="staff@kongu.ac.in" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staffPassword">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <div class="password-input-group">
+                            <input type="password" id="staffPassword" placeholder="Enter password" required>
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('staffPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Staff Login
+                    </button>
+                </form>
+                
+              <!--  <div class="demo-credentials">
+                    <h4><i class="fas fa-vial"></i> Demo Credentials</h4>
+                    <div class="credentials-grid">
+                        <div class="credential-card">
+                            <h5><i class="fas fa-user-graduate"></i> Student</h5>
+                            <p>Email: syedmohammedsathiqs.22eee@kongu.edu</p>
+                            <p>Password: 22EER102</p>
+                        </div>
+                        <div class="credential-card">
+                            <h5><i class="fas fa-chalkboard-teacher"></i> Staff</h5>
+                            <p>Email: syedmohammedsathiqs@gmail.com</p>
+                            <p>Password: 9025478992</p>
+                        </div>
+                    </div>
+                </div> -->
+                
+            </div>
+            
+        </div>
+        
+        
+    </div>
+    
+ 
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>SmartAS</h2>
+                </div>
+                <span class="role-badge" id="roleBadge">
+                    <i class="fas fa-user-tag"></i>
+                    <span id="userRole">Loading...</span>
+                </span>
+            </div>
+            <div class="nav-right">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-details">
+                        <span id="userName">Loading...</span>
+                        <span id="userEmail" class="user-email">Loading...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-chart-line"></i> Attendance Dashboard</h1>
+                <p id="welcomeMessage">Welcome to Smart Attendance Management System</p>
+            </div>
+            
+
+            <!-- Student View (Simplified) -->
+            <div id="studentView" class="content-section">
+                <div class="student-profile">
+                    <div class="profile-header">
+                        <div class="profile-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="studentName">Loading...</h3>
+                            <p>Roll Number: <span id="studentRoll">Loading...</span></p>
+                        </div>
+                    </div>
+                    <div class="attendance-summary" id="studentAttendanceSummary">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                    <div class="attendance-history" id="studentAttendanceHistory">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff View (Full Dashboard) -->
+            <div id="staffView" class="content-section">
+                <div class="controls">
+                    <div class="control-group">
+                        <div class="form-group">
+                            <label for="yearSelect"><i class="fas fa-calendar-alt"></i> Academic Year</label>
+                            <select id="yearSelect">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="branchSelect"><i class="fas fa-code-branch"></i> Branch</label>
+                            <select id="branchSelect">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateInput"><i class="fas fa-calendar-day"></i> Date</label>
+                            <input type="date" id="dateInput">
+                        </div>
+                        <div class="form-group">
+                            <label for="sessionSelect"><i class="fas fa-clock"></i> Session</label>
+                            <select id="sessionSelect">
+                                <option value="">Select Session</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-refresh" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn-export" onclick="exportData()">
+                            <i class="fas fa-file-export"></i> Export CSV
+                        </button>
+                        <button class="btn-analytics" onclick="showAnalytics()">
+                            <i class="fas fa-chart-pie"></i> Analytics
+                        </button>
+                    </div>
+                </div>
+
+                <div class="view-tabs">
+                    <button class="tab active" onclick="switchView('students')">
+                        <i class="fas fa-users"></i> Session Attendance
+                    </button>
+                <!--     <button class="tab" onclick="switchView('sessions')">
+                        <i class="fas fa-list-alt"></i> Session View
+                    </button> -->
+                    <button class="tab" onclick="switchView('daily')">
+                        <i class="fas fa-calendar-check"></i> Session Summary
+                    </button>
+                    <button class="tab" onclick="switchView('allstudents')">
+                        <i class="fas fa-graduation-cap"></i> All Students
+                    </button>
+                </div>
+
+                <div class="content" id="content">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading data...</p>
+                    </div>
+                </div>
+            </div>
+        <footer class="main-footer">
+          <div class="copyright-footer">
+            &copy; <span id="current-year"></span> SmartAS: Real-Time Attendance Management System Using Multi-Face Recognition | 
+            Developed by <a href="https://sathiqfolio.vercel.app/">Syed Mohammed Sathiq S</a>
+            </div>
+        </footer>
+        </div>
+    </div>
+
+    <!-- Student Details Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-graduate"></i> Student Attendance Details</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Attendance</h2>
+                <button class="close-btn" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="modal-body" id="editModalBody">
+                <!-- Edit form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div class="modal" id="analyticsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-pie"></i> Attendance Analytics</h2>
+                <button class="close-btn" onclick="closeAnalyticsModal()">×</button>
+            </div>
+            <div class="modal-body" id="analyticsModalBody">
+                <!-- Analytics content will be loaded here -->
+            </div>
+        </div>
+    </div>
+   
+   
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
